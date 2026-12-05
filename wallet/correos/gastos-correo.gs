@@ -7,11 +7,15 @@
  *
  * Instalar: pega este archivo en https://script.google.com (proyecto nuevo), escribe tu token en TOKEN,
  * guarda y ejecuta «instalar» una vez (pide permiso para leer Gmail y conectarse a Supabase).
+ *
+ * Además, cada vuelta revisa el presupuesto: al 75 %, 90 % y 100 % (una vez por nivel en cada período)
+ * te manda un correo de alarma, y la app de Gmail te avisa en el celular.
  */
 
 const SUPABASE_URL = 'https://dvshjgnrqednkoemfjxu.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_GzJN4ReYcAImpGo1lSdzVg_M1YUK0me'; // clave pública del proyecto
 const TOKEN = 'PEGA_AQUI_EL_TOKEN';                                     // secreto: no lo compartas
+const CORREO_ALARMAS = 'PEGA_AQUI_TU_GMAIL';                            // a dónde llegan las alarmas de presupuesto
 
 // Remitentes que avisan de gastos. Los reenviados desde Outlook o iCloud se reconocen por el texto.
 const REMITENTES = ['scotiabank.cl', 'mercadopago.com', 'mercadopago.cl', 'mercadolibre.cl'];
@@ -61,6 +65,20 @@ function revisarCorreos() {
   // Si algo falló, no avanza: el próximo turno lo reintenta (los repetidos se ignoran solos).
   if (!errores) props.setProperty('ultimo', String(Math.min(maxFecha, Date.now())));
   console.log(`Listo: ${enviados} enviados, ${errores} con error.`);
+  revisarPresupuesto();
+}
+
+// Alarma de presupuesto: Supabase decide si hay que avisar (y recuerda qué nivel ya avisó).
+function revisarPresupuesto() {
+  const res = UrlFetchApp.fetch(SUPABASE_URL + '/rest/v1/rpc/alerta_presupuesto', {
+    method: 'post', contentType: 'application/json', payload: '{}',
+    headers: {apikey: SUPABASE_KEY, 'x-gasto-token': TOKEN}, muteHttpExceptions: true
+  });
+  if (res.getResponseCode() >= 300) { console.warn('Alarma: Supabase respondió ' + res.getResponseCode() + ': ' + res.getContentText()); return; }
+  const a = JSON.parse(res.getContentText() || 'null');
+  if (!a || !a.asunto) return;
+  GmailApp.sendEmail(CORREO_ALARMAS, '🔔 ' + a.asunto, a.mensaje, {name: 'Mis gastos Wallet'});
+  console.log('Alarma enviada: ' + a.asunto);
 }
 
 // Ejecuta esta una vez: deja revisarCorreos corriendo cada 5 minutos.

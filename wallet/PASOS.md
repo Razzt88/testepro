@@ -78,3 +78,28 @@ tienen pagos enlazados desde septiembre u octubre. Si ya pagaste alguno, tócalo
 | `supabase/001_savemoney_cuotas_correos.sql` | Todo lo que se creó en Supabase |
 | `correos/gastos-correo.gs` | Script de Gmail **sin** token (para guardar o compartir) |
 | `correos/gastos-correo-CON-TOKEN.gs` | Script de Gmail **con** token: secreto, no lo compartas |
+
+## Paso 7. Consejero, hormigas y alarma (10 min)
+
+1. **Actualizar el script de Gmail.** En script.google.com, reemplaza todo el código por el nuevo
+   `correos/gastos-correo-CON-TOKEN.gs` (trae tu token y tu Gmail para las alarmas). Guarda con Ctrl+S y
+   ejecuta **instalar** una vez más. Google puede pedir permiso para **enviar correos**: es para mandarte las alarmas.
+2. **Ingreso y presupuesto.** En el artefacto, arriba, toca **Definir ingreso y presupuesto**:
+   - Ingreso líquido mensual: lo que te llega a la cuenta.
+   - Presupuesto: usa el sugerido por el plan o el tuyo. Sin presupuesto no hay alarmas.
+3. **Alarmas.** Al 75 %, 90 % y 100 % del presupuesto, y cuando lo comprometido (lo gastado más las cuotas y
+   fijos que faltan) ya lo pase, verás un aviso arriba en el artefacto y te llegará un correo «🔔 …». Activa
+   las notificaciones de la app de Gmail en el celular para enterarte al tiro.
+4. **Gastos hormiga 🐜.** Se marcan solos (gastos chicos y evitables). Si uno está mal marcado, tócalo y
+   elige «Sí, era innecesario» o «No».
+5. **Consejo de la semana.** En «Tu consejero», toca **Dame mi consejo de esta semana**. La primera vez
+   pide permiso para usar Claude. Puedes hacerle preguntas abajo.
+
+## Paso 8. El consejero también en Claude (opcional, 3 min)
+
+El skill `consejero-finanzas` sirve para conversar con el consejero en Claude, fuera del artefacto.
+
+- **En claude.ai:** Configuración → Capacidades → Skills → **Subir skill** → elige `consejero-finanzas.zip`.
+- **En Claude Code:** deja la carpeta `consejero-finanzas` dentro de `.claude/skills/` de tu proyecto.
+
+Después pídele, por ejemplo: «¿cómo voy este mes?» o «¿en qué gasto hormiga se me va más?».
