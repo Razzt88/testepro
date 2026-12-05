@@ -53,6 +53,7 @@ declare
   v_transf boolean; v_dup bigint; v_gid bigint;
   gasto_re constant text := '(compra (realizada|aprobada|por|con|en)|realizaste una compra|se (ha )?realizado una compra|se (ha )?realizado un (cargo|pago)|cargo (en|a) (tu|su)|cargo autom[aá]tico|pago autom[aá]tico|cargo recurrente|pagaste|pago (realizado|aprobado|exitoso|efectuado)|transferencia (realizada|enviada|exitosa|de fondos|a terceros)|transferiste|enviaste|comprobante de (transferencia|pago)|giro (en|de) |avance en efectivo|compra internacional)';
   ingreso_re constant text := '(recibiste|te (transfiri[oó]|transfirieron|envi[oó]|enviaron|pag[oó]|pagaron|deposit[oó]|depositaron)\M|abono|dep[oó]sito (recibido|en tu)|devoluci[oó]n|reembolso|reversa|anulaci[oó]n|ingres[oó] (dinero|plata)|transferencia recibida|te lleg[oó])';
+  ingreso_fuerte constant text := '(fondos recibid|transferencia recibid|(has|ha) recibido (una )?(transferencia|un (dep[oó]sito|abono|pago))|(te|le) (han|hemos) (transferido|depositado|abonado))';
   ruido_re constant text := '(c[oó]digo de (verificaci|seguridad|acceso)|clave din[aá]mica|inicio de sesi[oó]n|nuevo dispositivo|contrase[ñn]a|estado de cuenta|cartola|promoci[oó]n|cyber|black|te invitamos|aprovecha|beneficio|descuento|dcto|regalo|cashback|sorteo|oferta|gana |novedad|conoce|descubre|encuesta|actualiza(mos)? (tus|nuestros)|t[eé]rminos y condiciones)';
 begin
   select * into c from public.correos where id = p_id;
@@ -64,6 +65,7 @@ begin
   -- Tipo: manda el asunto; si el asunto no dice nada, el cuerpo.
   v_tipo := case when lower(asu) ~ ingreso_re then 'ingreso' when lower(asu) ~ gasto_re then 'gasto'
                  when lower(asu) ~ ruido_re then 'ruido'
+                 when tl ~ ingreso_fuerte then 'ingreso'
                  when tl ~ ingreso_re and tl !~ gasto_re then 'ingreso' when tl ~ gasto_re then 'gasto'
                  else 'ruido' end;
   -- Un correo del banco o de Mercado Pago con un monto, que no supe clasificar, queda por revisar (no se pierde en silencio).
