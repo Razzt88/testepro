@@ -15,7 +15,7 @@
 :root{color-scheme:light dark;
   --bg:light-dark(#f2f5f3,#0c1311);--card:light-dark(#ffffff,#141d1a);--ink:light-dark(#10201c,#e8efe9);--ink2:light-dark(#4d5e58,#a3b3ad);
   --line:light-dark(#e2e8e5,#26322e);--grid:light-dark(#e9eeec,#222c29);--s1:light-dark(#00876a,#2fa585);--acc:light-dark(#d4511e,#e0693f);
-  --prev:light-dark(#7c8985,#6f7d78);--wash:light-dark(#eef4f1,#1b2622);--critbg:light-dark(#fdecec,#2a1717);--crit:#dc3c3d;--warn:light-dark(#9a5b00,#e3a33b);--band:#00463c;--lime:#e6f5c8}
+  --prev:light-dark(#7c8985,#6f7d78);--wash:light-dark(#eef4f1,#1b2622);--critbg:light-dark(#fdecec,#2a1717);--crit:#dc3c3d;--warn:light-dark(#9a5b00,#e3a33b);--ant:light-dark(#8a4b14,#e3a066);--warnbg:light-dark(#fff4e0,#2a2112);--band:#00463c;--lime:#e6f5c8}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{accent-color:var(--s1);caret-color:var(--s1)}
@@ -49,7 +49,7 @@ h1{font:700 clamp(44px,12vw,76px)/1.02 "Inter Tight",Inter,sans-serif;margin:0;l
 .ghost{border:1px solid rgba(255,255,255,.5);background:transparent;border-radius:12px;padding:0 16px;min-height:44px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
 main{padding:20px max(5vw,16px) 120px}
 .grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-@media(min-width:960px){.grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}.lista{grid-column:2;grid-row:1/span 6;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding-bottom:88px}}
+@media(min-width:960px){.grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}.lista{grid-column:2;grid-row:1/span 8;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding-bottom:88px}}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:16px;overflow:hidden}
 .stats div{background:var(--card);padding:14px 14px}
 .stats b{display:block;font:600 clamp(17px,4.6vw,22px)/1.15 "Inter Tight",sans-serif;white-space:nowrap}
@@ -109,6 +109,42 @@ input::placeholder{color:var(--ink2);opacity:1}
 .tot{display:flex;justify-content:space-between;gap:12px;font-weight:600;padding:12px 4px 0}
 .tot span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 .empty{color:var(--ink2);padding:16px 4px}
+.ant{display:inline-flex;vertical-align:-3px;color:var(--ant);margin-right:4px}.ant svg{width:18px;height:18px}
+.alarm{display:flex;gap:12px;align-items:flex-start;max-width:1180px;margin:16px auto 0;padding:14px 16px;border-radius:14px;background:var(--warnbg);border-left:6px solid var(--warn)}
+.alarm.l90{border-left-color:var(--acc)}.alarm.l100{background:var(--critbg);border-left-color:var(--crit)}
+.alarm>svg{color:var(--warn);width:24px;height:24px}.alarm.l100>svg{color:var(--crit)}
+.alarm b{display:block;font:700 18px/1.3 "Inter Tight",sans-serif}.alarm p{margin:4px 0 0;font-size:15px}
+.wrapA{padding:0 max(5vw,16px)}
+.hist{display:flex;align-items:flex-end;gap:6px;height:150px;border-bottom:1px solid var(--line);position:relative}
+.hist button{flex:1;height:100%;border:0;background:transparent;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;border-radius:6px 6px 0 0;position:relative}
+.hist button:hover{background:var(--wash)}
+.hist i{display:block;background:var(--prev);border-radius:4px 4px 0 0;opacity:.55}
+.hist button.a i{background:var(--s1);opacity:1}.hist button.b i{background:var(--acc);opacity:1}
+.hist button.cur i{background-image:repeating-linear-gradient(45deg,transparent 0 4px,rgba(255,255,255,.35) 4px 8px)}
+.hist .bl{position:absolute;left:0;right:0;border-top:2px dotted var(--ink2);pointer-events:none}
+.hlab{display:flex;gap:6px;font-size:12px;color:var(--ink2);margin-top:4px}.hlab span{flex:1;text-align:center;white-space:nowrap;overflow:hidden}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 4px}
+.ctl select{width:auto;flex:1;min-width:12em}
+.cmp{display:grid;gap:2px;margin-top:8px}
+.cmprow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 6px;border-bottom:1px solid var(--line)}
+.cmprow .n{font-weight:600}.cmprow .v{text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cmprow small{color:var(--ink2);font-size:13px}.cmprow small.d{text-align:right;white-space:nowrap}
+.cmprow small.up{color:var(--crit)}.cmprow small.dn{color:var(--s1)}
+.pair{grid-column:1/-1;display:grid;gap:3px;margin-top:4px}.pair i{display:block;height:6px;border-radius:3px}
+.pair i.a{background:var(--s1)}.pair i.b{background:var(--prev);opacity:.7}
+.cons h3{display:flex;align-items:center;gap:6px}
+.big{font:700 28px/1.15 "Inter Tight",sans-serif;margin:2px 0}
+.split{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:10px 0 6px;background:var(--grid)}
+.split i{display:block;height:100%}
+.legs{display:grid;gap:4px;font-size:14px}.legs div{display:flex;justify-content:space-between;gap:8px}.legs span:first-child{display:flex;align-items:center;gap:8px}
+.legs i{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.legs b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tips{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.tips li{background:var(--wash);border-radius:12px;padding:12px 14px;font-size:15px}
+.tips li b{display:block;margin-bottom:2px}
+.adv{white-space:pre-wrap;background:var(--wash);border-radius:12px;padding:14px;font-size:15px;line-height:1.55;margin-top:10px}
+.ask{display:flex;gap:8px;margin-top:10px}.ask input{flex:1}.ask .btn{min-height:44px}
+.row .c .ant svg{width:16px;height:16px}
 .msg{display:flex;gap:10px;align-items:flex-start;background:var(--critbg);color:var(--ink);padding:14px 16px;border-radius:12px;max-width:1180px;margin:16px auto 0}
 .msg>svg{color:var(--crit)}
 .msg button{margin-top:8px}
@@ -154,6 +190,9 @@ label,.lbl{display:block;font-size:14px;color:var(--ink2);margin:14px 0 4px}
   <symbol id="i-al" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
   <symbol id="i-ok" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-go" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol>
+  <symbol id="i-ant" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><ellipse cx="12" cy="5.4" rx="2.3" ry="2.1"/><ellipse cx="12" cy="10.4" rx="1.8" ry="2.3"/><ellipse cx="12" cy="17.2" rx="3.1" ry="4.2"/></g><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M11 3.6 9.2 1.3M13 3.6l1.8-2.3"/><path d="m10.3 9.4-4.1-2.2m7.5 2.2 4.1-2.2M10.2 10.8 5.6 12.3m8.2-1.5 4.6 1.5M10.4 12.3 7.2 16.6m6.4-4.3 3.2 4.3"/></g></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
 </svg>
 
@@ -173,6 +212,7 @@ label,.lbl{display:block;font-size:14px;color:var(--ink2);margin:14px 0 4px}
 </div></header>
 
 <div id="err"></div>
+<div class="wrapA" id="alarmW"></div>
 <main class="grid">
   <section class="stats" aria-label="Cifras del período">
     <div><b id="sA">—</b><span id="sAL">Hoy</span></div>
@@ -180,6 +220,12 @@ label,.lbl{display:block;font-size:14px;color:var(--ink2);margin:14px 0 4px}
     <div><b id="sN">—</b><span id="sNL">Pagos</span></div>
   </section>
   <p class="usdn" id="usd" hidden></p>
+
+  <section class="card cons" aria-labelledby="consT">
+    <h2 id="consT">Tu consejero</h2>
+    <p class="sub">Qué pasó, cuánto se fue en hormigas y un plan para no pasarte. Una cosa a la vez.</p>
+    <div id="cons"></div>
+  </section>
 
   <section class="card">
     <h2>Cómo va el período</h2>
@@ -211,6 +257,16 @@ label,.lbl{display:block;font-size:14px;color:var(--ink2);margin:14px 0 4px}
     <h2>En qué se te va</h2>
     <p class="sub" id="catSub">Toca una categoría para filtrar.</p>
     <div class="cats" id="cats"></div>
+  </section>
+
+  <section class="card" aria-labelledby="cmpT">
+    <h2 id="cmpT">Compara períodos</h2>
+    <p class="sub">El total de cada período (del 24 al 23). Toca una barra para compararla con el período que estás mirando.</p>
+    <div class="hist" id="hist" role="group" aria-label="Total por período"></div>
+    <div class="hlab" id="hlab" aria-hidden="true"></div>
+    <div class="ctl"><label class="sr" for="cmpB">Comparar con</label><select id="cmpB"></select><div class="seg" id="cmpMode" role="group" aria-label="Cómo comparar"></div></div>
+    <div id="cmpSum" class="note"></div>
+    <div class="cmp" id="cmpTbl"></div>
   </section>
 
   <section class="card lista" aria-labelledby="movT">
@@ -297,7 +353,7 @@ const Q = `select json_build_object(
   'rows', (select coalesce(json_agg(r order by r.creado desc), '[]'::json) from (
     select id, monto::float8 as monto, moneda, coalesce(comercio,'') as comercio, coalesce(tarjeta,'') as tarjeta, coalesce(nombre,'') as nombre,
       origen, categoria, creado::text as creado, savemoney_id, sync_nota, sincronizado_at::text as sinc,
-      cuota_numero as cn, cuotas_total as ct, compra_id as cid, recurrente_id as rid, correo_id,
+      cuota_numero as cn, cuotas_total as ct, compra_id as cid, recurrente_id as rid, correo_id, hormiga as hg,
       to_char(creado at time zone '${TZ}', 'YYYY-MM-DD"T"HH24:MI') as t
     from public.gastos where creado > now() - interval '430 days') r),
   'recs', (select coalesce(json_agg(x order by x.nombre), '[]'::json) from (
@@ -311,13 +367,15 @@ const Q = `select json_build_object(
   'ncor', (select count(*) from public.correos where recibido > now() - interval '30 days' and estado in ('gasto','duplicado'))) as data`;
 
 // Lo que se lee de SaveMoney (cuenta Personal): gastos que suman en Resumen, gastos fijos, categorías y el día de inicio del período.
-const SMQ = `with p as (select id, dia_inicio_mes from cuentas where es_personal = 1 limit 1)
+const SMQ = `with p as (select id, dia_inicio_mes, ingreso_estimado from cuentas where es_personal = 1 limit 1)
 select json_object(
  'inicio', (select dia_inicio_mes from p),
+ 'ingreso', (select ingreso_estimado from p),
  'movs', (select json_group_array(json_array(id, fecha, hora, monto_clp, coalesce(nullif(comercio,''), descripcion), categoria, origen, cuota_numero, cuotas_total, compra_id, recurrente_id, banco, tarjeta)) from movimientos where tipo = 'gasto' and cuenta_en_resumen = 1 and cuenta_id = (select id from p)),
  'recs', (select json_group_array(json_array(id, nombre, categoria, frecuencia, dia_del_mes, dia_semana, monto_esperado_clp, activo, proximo_cobro)) from recurrentes where tipo = 'gasto' and es_transferencia_interna = 0 and cuenta_id = (select id from p)),
  'cats', (select json_group_array(nombre) from categorias where es_ahorro = 0 and cuenta_id = (select id from p))) j`;
 
+let ingreso = 0, ingresoSM = 0, cmpB = "prev", cmpMode = "altura", sample = null, chat = [], advBusy = false;
 let mcp = null, rows = [], recs = [], correos = [], ncor = 0, aj = {}, budget = 0, busy = false, loadedOnce = false, syncing = false, smErr = null;
 let per = perOf(todayStr());
 const F = {day: null, cat: null, q: ""};
@@ -378,7 +436,8 @@ async function load(noSync) {
       recs = d.recs || []; correos = d.correos || []; ncor = +d.ncor || 0;
       budget = Number(aj.presupuesto?.monto) || 0;
       SMCATS = Array.isArray(aj.categorias) ? aj.categorias.filter(c => typeof c === "string") : [];
-      loadedOnce = true; render();
+      ingreso = Number(aj.ingreso?.monto) || 0; ingresoSM = Number(aj.ingreso_sm?.monto) || 0;
+      markHormigas(); loadedOnce = true; render();
     }
   } catch (e) { showError(e); }
   busy = false; document.body.classList.remove("loading"); $("reload").disabled = false;
@@ -402,7 +461,8 @@ async function syncSM(force) {
     let tag = "sm"; while (json.includes("$" + tag + "$")) tag += "x";
     const ini = +obj.inicio >= 1 && +obj.inicio <= 28 ? +obj.inicio : null;
     await sql(`select private.importar_savemoney($${tag}$${json}$${tag}$::jsonb) as r`
-      + (ini ? `; insert into public.ajustes (clave, valor) values ('periodo', jsonb_build_object('inicio', ${ini})) on conflict (clave) do update set valor = excluded.valor, actualizado = now() where public.ajustes.valor is distinct from excluded.valor` : ""));
+      + (ini ? `; insert into public.ajustes (clave, valor) values ('periodo', jsonb_build_object('inicio', ${ini})) on conflict (clave) do update set valor = excluded.valor, actualizado = now() where public.ajustes.valor is distinct from excluded.valor` : "")
+      + (+obj.ingreso > 0 ? `; insert into public.ajustes (clave, valor) values ('ingreso_sm', jsonb_build_object('monto', ${Math.round(+obj.ingreso)})) on conflict (clave) do update set valor = excluded.valor, actualizado = now() where public.ajustes.valor is distinct from excluded.valor` : ""));
     syncing = false;
     await load(true);
   } catch (e) { smErr = e; }
@@ -505,7 +565,7 @@ function render() {
   // Presupuesto: cuánto puedes gastar por día lo que queda del período, ya descontando cuotas y fijos por pagar.
   const P = $("pres");
   if (!loadedOnce) P.innerHTML = "";
-  else if (!budget) P.innerHTML = `<button class="ghost" type="button" id="bBtn">${ico("plus")}Definir presupuesto del período</button>`;
+  else if (!budget) P.innerHTML = `<button class="ghost" type="button" id="bBtn">${ico("plus")}Definir ingreso y presupuesto</button>`;
   else {
     const comp = m.isCur || m.isFut ? m.progTot + m.fijPend : 0, spent = m.total, pct = spent / budget, over = spent + comp > budget;
     let line;
@@ -540,7 +600,7 @@ function render() {
     $("sN").textContent = m.all.length; $("sNL").textContent = "Pagos";
   }
 
-  drawCum(); renderDays(); renderFijos(); renderCats(); renderList();
+  drawCum(); renderDays(); renderFijos(); renderCats(); renderList(); renderAlarm(); renderCons(); renderCmp();
 }
 
 // Marcas redondas para el eje: 1, 2, 2,5 o 5 por potencia de 10.
@@ -749,10 +809,10 @@ function renderList() {
   $("list").innerHTML = Object.entries(groups).map(([d, l]) => {
     const tot = l.filter(r => r.moneda !== "USD").reduce((s, r) => s + r.monto, 0);
     return `<div class="day"><span>${d === m.today ? "Hoy" : esc(dayLabel(d))}${d > m.today ? " · programado" : ""}</span><span>${esc(clp(tot))}</span></div>` + l.map(r => {
-      const sub = [catOf(r), r.tarjeta, ORIG[r.origen] || ""].filter(Boolean).map(esc).join(" · ");
+      const sub = [r.h ? "hormiga" : "", catOf(r), r.tarjeta, ORIG[r.origen] || ""].filter(Boolean).map(esc).join(" · ");
       const linked = r.savemoney_id && r.origen !== "savemoney";
       return `<button type="button" class="row${r.d > m.today ? " prog" : ""}" data-id="${+r.id}"><span class="h">${r.origen === "savemoney" && r.t.endsWith("12:00") ? "" : esc(r.t.slice(11, 16))}</span>
-        <span class="c">${esc(r.comercio || "Sin nombre")}<small>${sub}${linked ? ` · ${ico("ok")}En SaveMoney` : ""}</small></span>
+        <span class="c">${r.h ? ANT : ""}${esc(r.comercio || "Sin nombre")}<small>${sub}${linked ? ` · ${ico("ok")}En SaveMoney` : ""}</small></span>
         <span class="m">${esc(money(r))}</span></button>`;
     }).join("");
   }).join("");
@@ -760,6 +820,225 @@ function renderList() {
 $("chips").addEventListener("click", e => { const b = e.target.closest(".chip[data-k]"); if (!b) return; F[b.dataset.k] = b.dataset.k === "q" ? "" : null; if (b.dataset.k === "q") $("q").value = ""; render(); });
 let qT = 0; $("q").addEventListener("input", e => { clearTimeout(qT); qT = setTimeout(() => { F.q = e.target.value.trim(); renderList(); }, 150); });
 $("list").addEventListener("click", e => { const b = e.target.closest(".row"); if (b) openEdit(rows.find(r => r.id === +b.dataset.id)); });
+
+
+// ---------- Gastos hormiga ----------
+// Chico (hasta $15.000), no planificado y evitable. Lo que marques a mano manda. Ver skill consejero-finanzas.
+const HORMIGA_MAX = 15000;
+const HORMIGA_RE = /\b(tabaco|cigarr\w*|vape\w*|cervez\w*|chela\w*|pisco\w*|bebida\w*|coca[ -]?cola|red ?bull|monster|energ[eé]tic\w*|caf[eé]|starbucks|juan valdez|dunkin|snack\w*|dulce\w*|chocolate\w*|galleta\w*|completo\w*|empanada\w*|sopaipilla\w*|hamburgues\w*|burger\w*|pizza\w*|papas fritas|mcdonald'?s|kfc|rappi|uber ?eats|pedidos ?ya|delivery|oxxo|kiosco|minimarket|ok market|uber|cabify|didi|taxi|apuesta\w*)\b/i;
+const NO_HORMIGA = /(salud|educaci|cuentas|ahorro|donaci|regalo)/;
+const ANT = `<span class="ant" title="Gasto hormiga" aria-label="Gasto hormiga"><svg aria-hidden="true"><use href="#i-ant"/></svg></span>`;
+function markHormigas() {
+  const cnt = {};
+  rows.forEach(r => { if (r.moneda !== "USD" && !r.ct && !r.rid && r.monto <= HORMIGA_MAX) { const k = r.p + "|" + baseName(r.comercio).toLowerCase(); cnt[k] = (cnt[k] || 0) + 1; } });
+  rows.forEach(r => {
+    const c = norm(catOf(r));
+    r.ha = !(r.moneda === "USD" || r.ct || r.rid || r.monto > HORMIGA_MAX || NO_HORMIGA.test(c))
+      && (/\bcafe\b/.test(c) || HORMIGA_RE.test(r.comercio) || (cnt[r.p + "|" + baseName(r.comercio).toLowerCase()] || 0) >= 4);
+    r.h = r.hg === true || r.hg === false ? r.hg : r.ha;
+  });
+}
+const hgSeg = r => `<span class="lbl" id="hgL">${ANT}¿Es un gasto hormiga?</span><div class="seg" role="group" aria-labelledby="hgL" id="fH">`
+  + [["auto", `Automático (${r.ha ? "sí" : "no"})`], ["si", "Sí, era innecesario"], ["no", "No"]].map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${(r.hg === true ? "si" : r.hg === false ? "no" : "auto") === v}">${esc(t)}</button>`).join("") + `</div>`;
+const wireSeg = id => { const g = $(id); if (g) g.onclick = e => { const b = e.target.closest("button"); if (b) g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); }; };
+const hgVal = () => { const b = $("fH")?.querySelector('[aria-pressed="true"]'); return !b ? null : b.dataset.v === "si" ? "true" : b.dataset.v === "no" ? "false" : "null"; };
+
+// ---------- Números de un período (para comparar y para el consejero) ----------
+// upto: hasta qué día del período contar (índice), o null para el período completo.
+function perStats(P, upto) {
+  const today = todayStr(), days = perDays(P), lim = upto == null ? days[days.length - 1] : days[Math.min(upto, days.length) - 1];
+  const l = rows.filter(r => r.p === P && r.moneda !== "USD" && r.d <= today && (!lim || r.d <= lim));
+  const cats = {};
+  let total = 0, hormiga = 0, nh = 0;
+  l.forEach(r => { const c = catOf(r); cats[c] = (cats[c] || 0) + r.monto; total += r.monto; if (r.h) { hormiga += r.monto; nh++; } });
+  return {P, total, cats, hormiga, nh, rows: l, n: l.length};
+}
+const avgStats = list => {
+  const out = {total: 0, cats: {}, hormiga: 0, nh: 0, n: list.length};
+  list.forEach(s => { out.total += s.total / list.length; out.hormiga += s.hormiga / list.length; out.nh += s.nh / list.length;
+    Object.entries(s.cats).forEach(([c, v]) => out.cats[c] = (out.cats[c] || 0) + v / list.length); });
+  return out;
+};
+const prevPers = (P, k) => Array.from({length: k}, (_, i) => ymAdd(P, -(i + 1)));
+const firstPer = () => rows.reduce((a, r) => r.p < a ? r.p : a, perOf(todayStr()));
+const hasData = P => P >= firstPer();
+
+// ---------- Alarma de presupuesto ----------
+function renderAlarm() {
+  const m = model, W = $("alarmW");
+  if (!loadedOnce || !budget || !m.isCur) { W.innerHTML = ""; return; }
+  const spent = m.total, comp = spent + m.progTot + m.fijPend, pct = spent / budget, left = m.D - m.last + 1;
+  const lvl = pct >= 1 ? 100 : pct >= .9 ? 90 : pct >= .75 ? 75 : comp > budget ? 50 : 0;
+  if (!lvl) { W.innerHTML = ""; return; }
+  const free = budget - comp;
+  const title = lvl === 100 ? `Pasaste tu presupuesto por ${clp(spent - budget)}`
+    : lvl === 50 ? `Lo comprometido ya pasa tu presupuesto por ${clp(comp - budget)}`
+    : `Vas en el ${Math.floor(pct * 100)} % de tu presupuesto`;
+  const txt = lvl === 100 ? `Gastaste ${clp(spent)} de ${clp(budget)}. Lo que gastes desde ahora se va sobre el presupuesto: mira «Tu consejero» para decidir qué mover al próximo período.`
+    : free > 0 ? `Te quedan ${clp(free)} para ${plural(left, "día")}, ya descontando cuotas y fijos: ${clp(free / left)} por día.`
+    : `Gastaste ${clp(spent)} y faltan ${clp(m.progTot + m.fijPend)} en cuotas y fijos. Desde hoy, solo lo necesario.`;
+  W.innerHTML = `<div class="alarm l${lvl}" role="alert">${ico("bell")}<div><b>${esc(title)}</b><p>${esc(txt)}</p></div></div>`;
+}
+
+// ---------- Comparar períodos ----------
+function renderCmp() {
+  if (!loadedOnce) { $("hist").innerHTML = ""; $("cmpTbl").innerHTML = ""; return; }
+  const m = model, today = todayStr(), curP = perOf(today);
+  const pers = []; for (let P = ymAdd(curP, -11); P <= curP; P = ymAdd(P, 1)) if (hasData(P)) pers.push(P);
+  const tot = pers.map(P => perStats(P).total), max = Math.max(...tot, budget || 0, 1);
+  const bP = cmpB === "prev" ? ymAdd(per, -1) : cmpB;
+  $("hist").innerHTML = pers.map((P, i) => `<button type="button" data-p="${P}" class="${[P === per && "a", P === bP && "b", P === curP && "cur"].filter(Boolean).join(" ")}" aria-pressed="${P === bP}"
+      aria-label="${esc(`Período de ${mName(P)} ${P.slice(0, 4)}: ${clp(tot[i])}${P === curP ? ", en curso" : ""}`)}"><i style="height:${Math.max(2, tot[i] / max * 100)}%"></i></button>`).join("")
+    + (budget ? `<span class="bl" style="bottom:${budget / max * 100}%" title="Presupuesto ${esc(clp(budget))}"></span>` : "");
+  $("hlab").innerHTML = pers.map(P => `<span>${esc(mName(P).slice(0, 3))}</span>`).join("");
+  const opts = [["prev", "El período anterior"], ["avg3", "Promedio de los 3 anteriores"], ["avg6", "Promedio de los 6 anteriores"]]
+    .concat(pers.filter(P => P !== per).reverse().map(P => [P, cap1(mName(P)) + " " + P.slice(0, 4)]));
+  $("cmpB").innerHTML = opts.map(([v, t]) => `<option value="${v}"${v === cmpB ? " selected" : ""}>Comparar ${esc(cap1(mName(per)))} con: ${esc(t)}</option>`).join("");
+  const isCur = per === curP;
+  $("cmpMode").innerHTML = isCur ? `<button type="button" data-m="altura" aria-pressed="${cmpMode === "altura"}">A esta altura</button><button type="button" data-m="completo" aria-pressed="${cmpMode === "completo"}">Períodos completos</button>` : "";
+  const upto = isCur && cmpMode === "altura" ? m.last : null;
+  const A = perStats(per, isCur ? m.last : null);
+  const B = cmpB.startsWith("avg") ? avgStats(prevPers(per, +cmpB.slice(3)).filter(hasData).map(P => perStats(P, upto))) : perStats(cmpB === "prev" ? ymAdd(per, -1) : cmpB, upto);
+  const bName = cmpB === "prev" ? mName(ymAdd(per, -1)) : cmpB.startsWith("avg") ? "el promedio" : mName(cmpB);
+  if (!B.n && !B.total) { $("cmpSum").textContent = "No hay datos para comparar."; $("cmpTbl").innerHTML = ""; return; }
+  const cats = [...new Set([...Object.keys(A.cats), ...Object.keys(B.cats)])].map(c => ({c, a: A.cats[c] || 0, b: B.cats[c] || 0}));
+  cats.sort((x, y) => Math.max(y.a, y.b) - Math.max(x.a, x.b));
+  const diffs = cats.map(x => ({...x, d: x.a - x.b})).sort((x, y) => y.d - x.d);
+  const up = diffs[0], dn = diffs[diffs.length - 1], dT = A.total - B.total;
+  $("cmpSum").innerHTML = esc(`${cap1(mName(per))}${isCur && upto ? " (a esta altura)" : ""}: ${clp(A.total)} contra ${clp(B.total)} en ${bName}, ${dT >= 0 ? clp(dT) + " más" : clp(-dT) + " menos"}.`)
+    + (up && up.d > 0 ? `<br>${esc(`Lo que más subió: ${up.c} (+${clp(up.d)}).`)}` : "")
+    + (dn && dn.d < 0 ? ` ${esc(`Lo que más bajó: ${dn.c} (−${clp(-dn.d)}).`)}` : "");
+  const mx = Math.max(1, ...cats.map(x => Math.max(x.a, x.b)), A.hormiga, B.hormiga);
+  const row = (name, a, b, icon) => {
+    const d = a - b, pc = b ? Math.round(d / b * 100) : null;
+    return `<div class="cmprow"><span class="n">${icon || ""}${esc(name)}</span><span class="v">${esc(clp(a))}</span>
+      <small>${esc(bName === "el promedio" ? "Promedio" : cap1(bName))}: ${esc(clp(b))}</small>
+      <small class="d ${Math.abs(d) < 1 ? "" : d > 0 ? "up" : "dn"}">${Math.abs(d) < 1 ? "igual" : (d > 0 ? "+" : "−") + esc(clp(Math.abs(d))) + (pc != null && isFinite(pc) ? ` (${d > 0 ? "+" : ""}${pc} %)` : "")}</small>
+      <span class="pair" aria-hidden="true"><i class="a" style="width:${a / mx * 100}%"></i><i class="b" style="width:${b / mx * 100}%"></i></span></div>`;
+  };
+  $("cmpTbl").innerHTML = row("Gastos hormiga", A.hormiga, B.hormiga, ANT) + cats.map(x => row(x.c, x.a, x.b)).join("");
+}
+$("hist").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; cmpB = b.dataset.p === per ? "prev" : b.dataset.p; renderCmp(); });
+$("cmpB").addEventListener("change", e => { cmpB = e.target.value; renderCmp(); });
+$("cmpMode").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; cmpMode = b.dataset.m; renderCmp(); });
+
+// ---------- Tu consejero: hormigas, plan, dónde ahorrar, y el consejero que conversa ----------
+function planOf(P) {
+  const ing = ingreso || ingresoSM;
+  if (!ing) return null;
+  const days = perDays(P), D = days.length;
+  const fijos = recs.filter(r => (r.frecuencia || "mensual") === "mensual").reduce((s, r) => s + r.monto, 0);
+  const cuotas = rows.filter(r => r.p === P && r.ct && r.moneda !== "USD").reduce((s, r) => s + r.monto, 0);
+  const comp = fijos + cuotas;
+  const ahorroPct = comp > ing * .6 ? 5 : 10, ahorro = Math.round(ing * ahorroPct / 100);
+  const prev3 = prevPers(P, 3).filter(hasData).map(x => perStats(x)), avgH = prev3.length ? prev3.reduce((s, x) => s + x.hormiga, 0) / prev3.length : 0;
+  const topeH = Math.round(avgH ? Math.min(ing * .05, avgH / 2) : ing * .05);
+  const libre = ing - comp - ahorro - topeH;
+  return {ing, conf: !!ingreso, fijos, cuotas, comp, ahorroPct, ahorro, topeH, avgH, libre, D, presupuesto: ing - ahorro, semana: libre / D * 7, dia: libre / D};
+}
+function tipsOf(m, A, plan) {
+  const t = [], prev3 = prevPers(per, 3).filter(hasData).map(P => perStats(P, m.isCur ? m.last : null)), avg = avgStats(prev3);
+  if (plan && A.hormiga > plan.topeH) t.push({w: A.hormiga - plan.topeH, h: "Bajar las hormigas", p: `Llevas ${clp(A.hormiga)} en gastos hormiga (${plural(A.nh, "gasto")}). Si las dejas en ${clp(plan.topeH)}, liberas ${clp(A.hormiga - plan.topeH)}.`});
+  else if (A.hormiga > 0) t.push({w: A.hormiga / 2, h: "Ojo con las hormigas", p: `${plural(A.nh, "gasto hormiga", "gastos hormiga")} por ${clp(A.hormiga)}. Al año serían ${clp(A.hormiga * 12)}.`});
+  if (prev3.length) Object.entries(A.cats).forEach(([c, v]) => { const b = avg.cats[c] || 0, d = v - b; if (d >= 30000 && v >= b * 1.3) t.push({w: d, h: `${c} subió`, p: `${clp(v)} contra un promedio de ${clp(b)} en los 3 períodos anteriores a la misma altura: ${clp(d)} más.`}); });
+  const otros = Object.entries(A.cats).filter(([c]) => /^(otros|sin categoria|transferencias)$/.test(norm(c).replace(/^\d+ /, ""))).reduce((s, [, v]) => s + v, 0);
+  if (A.total && otros / A.total >= .15) t.push({w: otros * .8, h: "Plata que no sabes en qué se fue", p: `${clp(otros)} (${Math.round(otros / A.total * 100)} %) está en «Otros» o sin categoría. Ponerle nombre es el primer paso para decidir.`});
+  const ia = recs.filter(r => /\b(claude|chatgpt|openai|gemini|copilot|perplexity)\b/i.test(r.nombre));
+  if (ia.length >= 2) t.push({w: Math.min(...ia.map(r => r.monto)), h: "Suscripciones que se pisan", p: `Pagas ${ia.map(r => r.nombre).join(" y ")} (${clp(ia.reduce((s, r) => s + r.monto, 0))} al mes). Si con uno te basta, ahorras ${clp(Math.min(...ia.map(r => r.monto)))} al mes.`});
+  return t.sort((a, b) => b.w - a.w).slice(0, 3);
+}
+function renderCons() {
+  const m = model, C = $("cons");
+  if (!loadedOnce) { C.innerHTML = ""; return; }
+  const A = perStats(per, m.isCur ? m.last : null), plan = planOf(per);
+  // Hormigas
+  const byCom = {}; A.rows.filter(r => r.h).forEach(r => { const k = baseName(r.comercio); byCom[k] = (byCom[k] || 0) + r.monto; });
+  const top = Object.entries(byCom).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  let h = `<h3>${ANT}Gastos hormiga ${m.isCur ? "en el período" : "de " + esc(mName(per))}</h3>`
+    + (A.nh ? `<p class="big">${esc(clp(A.hormiga))}</p><p class="note" style="margin-top:0">${esc(plural(A.nh, "gasto") + ". Al año serían " + clp(A.hormiga * 12) + ".")}${plan ? esc(` Tu tope sugerido: ${clp(plan.topeH)}.`) : ""}</p>`
+      + `<div class="legs" style="margin-top:8px">${top.map(([k, v]) => `<div><span>${ANT}${esc(k)}</span><b>${esc(clp(v))}</b></div>`).join("")}</div>`
+      : `<p class="note">Ningún gasto hormiga en este período. Bien.</p>`);
+  // Plan
+  h += `<h3>Plan del período</h3>`;
+  if (!plan) h += `<p class="note">Para armar tu plan necesito tu ingreso líquido mensual (lo que te llega a la cuenta).</p><button class="btn" type="button" id="ingBtn">Escribir mi ingreso</button>`;
+  else {
+    const seg = [["Cuotas y fijos", plan.comp, "var(--prev)"], ["Ahorro " + plan.ahorroPct + " %", plan.ahorro, "var(--s1)"], ["Tope hormigas", plan.topeH, "var(--ant)"], ["Día a día", Math.max(0, plan.libre), "var(--acc)"]];
+    const tot = Math.max(plan.ing, seg.reduce((s, x) => s + x[1], 0));
+    h += (plan.conf ? "" : `<p class="note" style="margin-top:0">Uso el ingreso que tienes en SaveMoney, ${esc(clp(plan.ing))}. ¿Es lo que te llega cada mes? <button class="see" type="button" id="ingBtn">Confirmar o cambiar</button></p>`)
+      + `<div class="split" aria-hidden="true">${seg.map(x => `<i style="width:${x[1] / tot * 100}%;background:${x[2]}"></i>`).join("")}</div>`
+      + `<div class="legs">${seg.map(x => `<div><span><i style="background:${x[2]}"></i>${esc(x[0])}</span><b>${esc(clp(x[1]))}</b></div>`).join("")}
+         <div><span>Ingreso</span><b>${esc(clp(plan.ing))}</b></div></div>`
+      + (plan.libre > 0
+        ? `<p class="note">Para el día a día tienes <b>${esc(clp(plan.semana))} por semana</b> (${esc(clp(plan.dia))} por día). Tu presupuesto del período queda en ${esc(clp(plan.presupuesto))}.</p>`
+          + (budget !== plan.presupuesto ? `<button class="btn" type="button" id="usePlan">Usar ${esc(clp(plan.presupuesto))} como presupuesto</button>` : "")
+        : `<p class="note"><b>Tus cuotas y gastos fijos (${esc(clp(plan.comp))}) más el ahorro ya pasan tu ingreso.</b> Antes de recortar hormigas, conviene revisar el compromiso más grande.</p>`);
+  }
+  // Dónde ahorrar
+  const tips = tipsOf(m, A, plan);
+  if (tips.length) h += `<h3>Dónde puedes ahorrar</h3><ul class="tips">${tips.map(x => `<li><b>${esc(x.h)}</b>${esc(x.p)}</li>`).join("")}</ul>`;
+  // Consejero conversacional (Claude)
+  h += `<h3>${ico("spark")}Pídele un consejo</h3>`
+    + (sample === false ? `<p class="note">El consejero no está disponible en esta vista.</p>`
+      : `<p class="note" style="margin-top:0">Lee tus números de este período y te dice cómo vas, qué pesa más y una sola acción para esta semana.</p>
+         <div class="adv" id="adv" ${chat.length ? "" : "hidden"} aria-live="polite">${esc(chat.filter(x => x.role === "assistant").slice(-1)[0]?.content || "")}</div>
+         ${chat.length ? `<form class="ask" id="askF"><label class="sr" for="askQ">Pregúntale algo</label><input id="askQ" placeholder="Pregúntale algo: «¿cómo bajo las hormigas?»" autocomplete="off" maxlength="300"><button class="btn" ${advBusy ? "disabled" : ""}>Preguntar</button></form>`
+           : `<button class="btn" type="button" id="advBtn" ${advBusy ? "disabled" : ""}>Dame mi consejo de esta semana</button>`}`);
+  C.innerHTML = h;
+  const ib = $("ingBtn"); if (ib) ib.onclick = openBudget;
+  const up = $("usePlan"); if (up) up.onclick = () => act2(async () => { await sql(`insert into public.ajustes (clave, valor) values ('presupuesto', jsonb_build_object('monto', ${Math.round(plan.presupuesto)})) on conflict (clave) do update set valor = excluded.valor, actualizado = now()`); toast("Presupuesto guardado."); await load(true); });
+  const ab = $("advBtn"); if (ab) ab.onclick = () => askAdvisor(null);
+  const af = $("askF"); if (af) af.onsubmit = e => { e.preventDefault(); const q = $("askQ").value.trim(); if (q) askAdvisor(q); };
+}
+async function act2(fn) { try { await fn(); } catch (e) { showError(e); } }
+
+// El perfil de la persona (nombre, cómo le gusta que le hablen, lo que le cuesta) vive en Supabase
+// (ajustes.perfil_consejero), no en esta página.
+const CONSEJERO = `Eres un consejero de finanzas personales (Chile, pesos chilenos). El período de facturación es el que indican los datos.
+Te basas en: registrar cada gasto (Vicki Robin), la regla 50/30/20 de Elizabeth Warren como guía, el plan de gasto consciente de Ramit Sethi (gastar sin culpa en lo que importa, recortar lo que no), la economía conductual de Richard Thaler (automatizar y cambiar el diseño en vez de pedir fuerza de voluntad; ahorrar más de a poco, como Save More Tomorrow) y los gastos hormiga de la CMF (chicos, no planificados, casi inconscientes).
+Cómo hablarle, siempre: frases cortas y literales, sin ironías ni metáforas; números exactos en pesos ($23.000); sin culpa ni sermones (nunca «deberías» ni «demasiado»); celebra con un número lo que salió bien; máximo 3 sugerencias y UNA sola acción concreta de 5 minutos con cuándo hacerla. Usa 🐜 para los gastos hormiga. No recomiendes instrumentos de inversión específicos ni des consejos de salud; si ves deudas que no puede pagar, sugiere hablar con su banco o un asesor.
+Responde en español de Chile, sin markdown de títulos, con esta estructura exacta:
+Cómo vas: <una línea>
+Alerta: <solo si hay; si no, omite la línea>
+Lo que más pesa:
+- <máximo 3 viñetas, con monto y comparación con el promedio>
+Tu acción de esta semana: <una sola, concreta, con cuándo>`;
+const perfilConsejero = () => typeof aj.perfil_consejero?.texto === "string" ? "\n\nPerfil de la persona:\n" + aj.perfil_consejero.texto.slice(0, 2000) : "";
+
+function advisorData() {
+  const m = model, A = perStats(per, m.isCur ? m.last : null), plan = planOf(per);
+  const prev3 = prevPers(per, 3).filter(hasData).map(P => perStats(P, m.isCur ? m.last : null)), avg = avgStats(prev3);
+  const hormigas = {}; A.rows.filter(r => r.h).forEach(r => { const k = baseName(r.comercio); hormigas[k] = (hormigas[k] || 0) + r.monto; });
+  return {
+    periodo: `${mName(per)} ${per.slice(0, 4)} (${m.days[0]} al ${m.days[m.D - 1]})`, hoy: m.today, en_curso: m.isCur, dias_que_quedan: m.isCur ? m.D - m.last + 1 : 0,
+    gastado: Math.round(A.total), presupuesto: budget || null, ingreso: plan ? plan.ing : null, ingreso_confirmado: !!ingreso,
+    cuotas_por_cargar: Math.round(m.progTot), fijos_sin_pagar: Math.round(m.fijPend),
+    gastos_fijos: recs.map(r => ({nombre: r.nombre, monto: r.monto, dia: r.dd})),
+    por_categoria: Object.fromEntries(Object.entries(A.cats).sort((a, b) => b[1] - a[1]).map(([c, v]) => [c, {ahora: Math.round(v), promedio_3_anteriores_misma_altura: Math.round(avg.cats[c] || 0)}])),
+    hormigas: {total: Math.round(A.hormiga), cantidad: A.nh, promedio_3_anteriores: Math.round(avg.hormiga), por_comercio: Object.fromEntries(Object.entries(hormigas).sort((a, b) => b[1] - a[1]).slice(0, 8))},
+    plan: plan && {compromisos: plan.comp, ahorro: plan.ahorro, ahorro_pct: plan.ahorroPct, tope_hormigas: plan.topeH, dia_a_dia_por_semana: Math.round(plan.semana)},
+    compras_en_cuotas: compras().map(c => ({nombre: c.name, cuota: c.cuota, pagadas: c.paid, total: c.ct, falta: c.falta}))
+  };
+}
+async function askAdvisor(q) {
+  if (advBusy) return;
+  if (!sample) sample = await claude.use("sample").catch(() => null) || false;
+  if (!sample) { renderCons(); return; }
+  advBusy = true;
+  const first = !q;
+  if (first) chat = [{role: "user", content: CONSEJERO + perfilConsejero() + "\n\nEstos son sus datos (JSON):\n" + JSON.stringify(advisorData()) + "\n\nDame el consejo de esta semana."}];
+  else chat.push({role: "user", content: q + "\n\n(Responde corto, con la misma forma de hablar. Si te pide un cálculo, usa sus datos.)"});
+  chat.push({role: "assistant", content: "Pensando…"});
+  renderCons();
+  try {
+    const r = await sample(chat.slice(0, -1), {modelTier: "default", cache: false, onText: ({text}) => { chat[chat.length - 1].content = text; const a = $("adv"); if (a) { a.hidden = false; a.textContent = text; } }});
+    chat[chat.length - 1].content = r.text;
+  } catch (e) {
+    chat.pop(); if (first) chat = [];
+    if (e && e.code === "not_granted") sample = false;
+    toast(e && e.code === "rate_limited" ? "El consejero está ocupado. Prueba en un rato." : "El consejero no pudo responder ahora.");
+  }
+  advBusy = false; renderCons();
+}
 
 // ---------- Hoja inferior ----------
 const sheet = $("sheet");
@@ -854,8 +1133,11 @@ function openEdit(r) {
   const head = {title: r.comercio || "Sin nombre", sub: `${dayLabel(r.d)}${r.t.endsWith("12:00") && r.origen === "savemoney" ? "" : ", " + r.t.slice(11, 16)}${r.tarjeta ? " · " + r.tarjeta : ""}`};
   if (r.origen === "savemoney") {
     const rec = recs.find(x => x.id === r.rid);
-    return openSheet({...head, body: `<div class="box"><b>${esc(money(r))}</b>${esc(catOf(r))}${r.ct ? esc(` · cuota ${r.cn} de ${r.ct}`) : ""}${rec ? esc(" · pago de " + rec.nombre) : ""}${r.d > m.today ? " · todavía no se carga" : ""}</div>
-      <p class="note">Este gasto viene de SaveMoney. Para cambiarlo o borrarlo, hazlo en la app: aquí se actualiza solo al traer SaveMoney.</p>`});
+    return openSheet({...head, ok: r.ct ? null : "Guardar", body: `<div class="box"><b>${esc(money(r))}</b>${esc(catOf(r))}${r.ct ? esc(` · cuota ${r.cn} de ${r.ct}`) : ""}${rec ? esc(" · pago de " + rec.nombre) : ""}${r.d > m.today ? " · todavía no se carga" : ""}</div>
+      ${r.ct ? "" : hgSeg(r)}
+      <p class="note">Este gasto viene de SaveMoney. Para cambiar el monto o borrarlo, hazlo en la app: aquí se actualiza solo al traer SaveMoney. Que sea hormiga se guarda solo aquí.</p>`,
+      after: () => wireSeg("fH"),
+      submit: () => act(async () => { await sql(`update public.gastos set hormiga = ${hgVal()} where id = ${Number(r.id)}`); closeSheet(); toast("Guardado."); await load(true); })});
   }
   const cuota = r.ct && r.cid, nComp = cuota ? rows.filter(x => x.cid === r.cid).length : 0;
   openSheet({...head, ok: "Guardar",
@@ -863,15 +1145,17 @@ function openEdit(r) {
       <label for="fC">Dónde</label><input id="fC" maxlength="120" value="${esc(r.comercio)}" autocomplete="off">
       ${catSelect(r.categoria)}
       ${cuota ? "" : recSelect(r.rid)}
+      ${cuota ? "" : hgSeg(r)}
       ${cuota ? `<p class="note">Cuota ${r.cn} de ${r.ct}${r.d > m.today ? ", se carga el " + esc(dShort(r.d)) : ""}.</p>` : ""}
       ${r.origen === "correo" ? `<p class="note">Llegó por un correo${r.nombre ? ": «" + esc(r.nombre) + "»" : ""}.</p>` : ""}
       ${r.savemoney_id ? `<p class="note">Este gasto también está en SaveMoney. Si lo cambias o lo borras aquí, hazlo también allá.</p>` : ""}`,
+    after: () => wireSeg("fH"),
     extra: `<button class="del" type="button" id="delBtn">${cuota ? "Borrar solo esta cuota" : "Borrar este gasto"}</button>`
       + (cuota && nComp > 1 ? `<button class="del" type="button" id="delAll">Borrar la compra completa (${nComp} cuotas)</button>` : ""),
     submit: () => act(async () => {
       const n = usd ? Number(String($("fM").value).replace(/\./g, "").replace(",", ".")) : numIn($("fM").value), c = $("fC").value.trim().slice(0, 120);
       if (!n || n <= 0 || n > 50000000) { $("shErr").textContent = "Escribe un monto mayor a cero."; $("fM").focus(); return; }
-      await sql(`update public.gastos set monto = ${n}, comercio = ${sqlStr(c || "Sin nombre")}, categoria = ${sqlStr($("fK").value)}${$("fR") ? ", recurrente_id = " + sqlStr($("fR").value) : ""} where id = ${Number(r.id)}`);
+      await sql(`update public.gastos set monto = ${n}, comercio = ${sqlStr(c || "Sin nombre")}, categoria = ${sqlStr($("fK").value)}${$("fR") ? ", recurrente_id = " + sqlStr($("fR").value) : ""}${$("fH") ? ", hormiga = " + hgVal() : ""} where id = ${Number(r.id)}`);
       closeSheet(); toast("Cambios guardados."); await load(true);
     })});
   const del = $("delBtn");
@@ -960,15 +1244,21 @@ function openCorreos() {
 }
 
 function openBudget() {
-  openSheet({title: "Presupuesto del período", sub: `Cuánto quieres gastar como máximo en cada período de facturación (del ${INICIO} al ${INICIO - 1 || "fin de mes"}). Déjalo en 0 para quitarlo.`, ok: "Guardar", focusInput: true,
-    body: `<label for="fM">Monto en pesos</label><input id="fM" inputmode="numeric" value="${budget ? fmtN.format(budget) : ""}" placeholder="600.000" autocomplete="off">
-      <p class="note">El período empieza el día ${INICIO}, igual que en SaveMoney. Si lo cambias allá, aquí se ajusta solo.</p>`,
+  const plan = planOf(per);
+  openSheet({title: "Ingreso y presupuesto", sub: `Tu período de facturación va del ${INICIO} al ${INICIO - 1 || "fin de mes"}, igual que en SaveMoney.`, ok: "Guardar", focusInput: true,
+    body: `<label for="fI">Ingreso líquido mensual (lo que te llega a la cuenta)</label><input id="fI" inputmode="numeric" value="${ingreso || ingresoSM ? fmtN.format(ingreso || ingresoSM) : ""}" placeholder="880.000" autocomplete="off">
+      ${!ingreso && ingresoSM ? `<p class="note">Lo saqué de SaveMoney. Confírmalo o corrígelo.</p>` : ""}
+      <label for="fM">Presupuesto del período (máximo a gastar)</label><input id="fM" inputmode="numeric" value="${budget ? fmtN.format(budget) : ""}" placeholder="${plan ? fmtN.format(plan.presupuesto) : "600.000"}" autocomplete="off">
+      <p class="note">${plan ? `Sugerido según tu plan: ${esc(clp(plan.presupuesto))} (tu ingreso menos el ${plan.ahorroPct} % de ahorro).` : "Si lo dejas vacío, no hay presupuesto ni alarmas."} Las alarmas suenan al 75 %, 90 % y 100 %.</p>`,
+    after: () => $("fI").addEventListener("input", e => { const n = numIn(e.target.value); e.target.value = n ? fmtN.format(n) : ""; }),
     submit: () => act(async () => {
-      const n = numIn($("fM").value);
-      if (n > 500000000) { $("shErr").textContent = "Ese monto es demasiado alto."; return; }
-      await sql(n ? `insert into public.ajustes (clave, valor) values ('presupuesto', jsonb_build_object('monto', ${n})) on conflict (clave) do update set valor = excluded.valor, actualizado = now()`
-        : `delete from public.ajustes where clave = 'presupuesto'`);
-      closeSheet(); toast(n ? "Presupuesto guardado." : "Presupuesto quitado."); await load(true);
+      const n = numIn($("fM").value), ing = numIn($("fI").value);
+      if (n > 500000000 || ing > 500000000) { $("shErr").textContent = "Ese monto es demasiado alto."; return; }
+      await sql((ing ? `insert into public.ajustes (clave, valor) values ('ingreso', jsonb_build_object('monto', ${ing})) on conflict (clave) do update set valor = excluded.valor, actualizado = now()`
+                     : `delete from public.ajustes where clave = 'ingreso'`) + "; "
+        + (n ? `insert into public.ajustes (clave, valor) values ('presupuesto', jsonb_build_object('monto', ${n})) on conflict (clave) do update set valor = excluded.valor, actualizado = now()`
+             : `delete from public.ajustes where clave = 'presupuesto'`));
+      closeSheet(); toast("Guardado."); await load(true);
     })});
 }
 $("shF").addEventListener("input", e => { if (e.target.id === "fM" && e.target.inputMode === "numeric") { const n = numIn(e.target.value); e.target.value = n ? fmtN.format(n) : ""; } });
