@@ -38,7 +38,7 @@ Desde ahora corre solo. Para ver qué hizo: menú izquierdo → **Ejecuciones**.
 1. Entra a <https://outlook.live.com> (o Outlook web de tu cuenta).
 2. Engranaje → **Correo** → **Reglas** → **+ Agregar nueva regla**.
 3. Nombre: «Gastos a Gmail».
-4. Condición: **De** → escribe `scotiabank.cl`. Toca **Agregar otra condición** → **De** → `mercadopago.com`.
+4. Condición: **De** → escribe `avisos.info@scotiabank.cl`. Toca **Agregar otra condición** → **De** → `info@mercadopago.cl`.
    Si una regla no acepta dos «De», crea dos reglas.
 5. Acción: **Redirigir a** → tu dirección de Gmail. Usa «Redirigir», no «Reenviar».
 6. **Guardar**.
@@ -50,8 +50,8 @@ por la empresa. Si no funciona, sáltate este paso.
 
 1. Entra a <https://www.icloud.com/mail>.
 2. Engranaje (abajo a la izquierda) → **Reglas** → **Agregar una regla**.
-3. **Si un mensaje** «es de» `scotiabank.cl` → **Entonces** «Reenviar a» → tu Gmail → **Listo**.
-4. Repite con `mercadopago.com`.
+3. **Si un mensaje** «es de» `avisos.info@scotiabank.cl` → **Entonces** «Reenviar a» → tu Gmail → **Listo**.
+4. Repite con `info@mercadopago.cl`.
 
 ## Paso 5. Probar que todo funciona (3 min)
 

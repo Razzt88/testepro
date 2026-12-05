@@ -26,6 +26,14 @@ de inicio que tenga la cuenta en SaveMoney.
 - **SaveMoney + lo que ya estaba** (por ejemplo, un pago de Wallet que también anotaste por WhatsApp):
   mismo monto, ±1 día → se enlazan (`savemoney_id`) en vez de duplicarse.
 
+**Gastos fijos que se cobran solos** (Claude, ChatGPT, iCloud, gimnasio, plan celular…): si un cobro
+que llega por correo o por Wallet trae el nombre del servicio (o una palabra de `recurrentes.palabras`,
+como `anthropic` u `openai`) con un monto parecido, o el monto casi exacto cerca del día de cobro, queda
+enlazado a ese gasto fijo y el artefacto lo muestra pagado.
+
+Remitentes reales: Scotiabank escribe desde `avisos.info@scotiabank.cl` y Mercado Pago desde
+`info@mercadopago.cl`. Un correo de ellos que trae un monto pero no se pudo clasificar queda «por revisar».
+
 Todos los correos quedan en `public.correos` con su `estado` (`gasto`, `duplicado`, `ignorado`,
 `no_entendido`). Los `no_entendido` aparecen en el artefacto como «correos por revisar».
 
